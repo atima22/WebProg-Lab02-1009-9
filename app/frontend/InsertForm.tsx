@@ -1,7 +1,8 @@
-import .......... from "..........";
-import .......... from "..........";
+import React  from "react";
+import PetMenu from "../components/menu";
 import { Link } from "react-router";
 import { useState } from 'react';
+import PetFooter from "../components/footer";
 
 export default function InsertForm ()
 {
@@ -26,12 +27,11 @@ const [formData, setFormData] = useState({
     setMessage('กำลังเพิ่มข้อมูลสัตว์เลี้ยง...');
     
     try {
-      const response = .......... fetch('..........', {
-        method: '..........',
+      const response = await fetch('http://localhost:3000/api/insertdata', {
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             ...formData,
-            petType: parseInt(formData.petType)
         }),
       });
 
@@ -40,9 +40,14 @@ const [formData, setFormData] = useState({
         setMessage(`[INFO] เพิ่มข้อมูลสัตว์เลี้ยงสำเร็จ! รหัส: ${result.addedItem.petId}`);
         console.log('ข้อมูลสัตว์เลี้ยงที่ถูกเพิ่ม:', result.addedItem);
         // เคลียร์ฟอร์ม
-        setFormData(
-          ..........
-        );
+        setFormData({
+           petName: '',
+          petType: 0,
+          petSex: '',
+          petDesc: '',
+          ownerName: '',
+          ownerEmail: ''
+        });
       } else {
         setMessage('[ERROR] เพิ่มข้อมูลสัตว์เลี้ยงไม่สำเร็จ ;(');
       }
@@ -55,10 +60,10 @@ const [formData, setFormData] = useState({
   return (
     <>
       <div className="min-h-screen bg-gray-100 p-8">
-        <.......... />
+        <PetMenu />
     <div className="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
       <h2 className="text-2xl font-bold mb-4">เพิ่มข้อมูลสัตว์เลี้ยงใหม่</h2>
-      <form onSubmit={..........}>
+      <form onSubmit={handleSubmit}>
         <div className="mb-4">
           <label htmlFor="petName" className="block text-gray-700">ชื่อสัตว์เลี้ยง</label>
           <input
@@ -75,7 +80,7 @@ const [formData, setFormData] = useState({
           <label htmlFor="petType" className="block text-gray-700">ประเภทสัตว์เลี้ยง</label>
           <select
             id="petType"
-            name=".........."
+            name="petType"
             onChange={handleChange}
             className="w-full mt-1 p-2 border rounded-md"
             required
@@ -111,8 +116,8 @@ const [formData, setFormData] = useState({
           <label htmlFor="petDesc" className="block text-gray-700">รายละเอียด</label>
           <textarea
             id="petDesc"
-            name=".........."
-            value={formData.__________}
+            name="petDesc"
+            value={formData.petDesc}
             onChange={handleChange}
             className="w-full mt-1 p-2 border rounded-md"
             rows="3"
@@ -124,9 +129,9 @@ const [formData, setFormData] = useState({
           <input
             type="text"
             id="ownerName"
-            name=".........."
-            value={formData.__________}
-            onChange={..........}
+            name="ownerName"
+            value={formData.ownerName}
+            onChange={handleChange}
             className="w-full mt-1 p-2 border rounded-md"
             required
           />
@@ -136,8 +141,8 @@ const [formData, setFormData] = useState({
           <input
             type="email"
             id="ownerEmail"
-            name=".........."
-            value={formData.__________}
+            name="ownerEmail"
+            value={formData.ownerEmail}
             onChange={handleChange}
             className="w-full mt-1 p-2 border rounded-md"
             required
@@ -155,7 +160,7 @@ const [formData, setFormData] = useState({
           <div className="mt-4">
             <Link to="/" className="text-orange-600 hover:text-orange-900 font-semibold">ย้อนกลับ</Link>
           </div>
-        <.......... stdname=".........." fburl=".........." />
+        <PetFooter stdname="Atima 1009-9" fburl="https://www.facebook.com/atima.kaewprapai.9?locale=th_TH" />
       </div>
     </>
   );

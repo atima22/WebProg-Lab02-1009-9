@@ -1,5 +1,5 @@
 import express from 'express';
-import .......... from 'cors';
+import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -7,8 +7,8 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename); 
 
-const app = ..........()
-const port = ..........
+const app = express()
+const port = 3000;
 
 //-- START HELPER --
 // การอ่านข้อมูลจาก petdata.json
@@ -31,36 +31,36 @@ const writeData = (data) => {
 //-- END HELPER --
 
 app.use(express.json());
-app.use(..........);
+app.use(cors());
 
 // Route: GET การดึงข้อมูลสัตว์เลี้ยงทั้งหมด
-app.get('..........', (req, res) => {
+app.get('/api/getdata', (req, res) => {
     const data = readData();
-    res.json(..........);
+    res.json(data);
 });
 
 // Route: GET การดึงรายละเอียดข้อมูลสัตวืเลี้ยงตาม ID
-app...........('..........', (req, res) => {
-    const itemId = parseInt(..........);
+app.get('/api/getdata/:petId', (req, res) => {
+    const itemId = parseInt(req.params.petId);
     const data = readData();
-    const item = __________.find(item => item.petId === ..........);
+    const item = data.find(item => item.petId === itemId);
 
     if (item) {
-        res.json(..........);
+        res.json(item);
     } else {
         res.status(404).json({ message: 'Pet not found' });
     }
 });
 
 // Route: POST การรับข้อมูลจากฟอร์มและเพิ่มรายการสัตว์เลี้ยงใหม่
-app...........('..........', (req, res) => {
-    const newData = ..........;
+app.post('/api/insertdata', (req, res) => {
+    const newData = req.body;
     const data = readData();
 
     const newId = data.length > 0 ? Math.max(...data.map(item => item.petId)) + 1 : 1;
-    const itemToAdd = { petId: .........., ...newData };
+    const itemToAdd = { petId: newId, ...newData };
 
-    data.push(..........);
+    data.push(itemToAdd);
     writeData(data);
 
     res.status(201).json({ message: 'Data added successfully', addedItem: itemToAdd });

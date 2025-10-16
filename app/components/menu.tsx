@@ -14,6 +14,6 @@ export default function PetMenu () {
           <Link to="/app/petform" className="text-blue-500 hover:text-blue-700">เพิ่มข้อมูล</Link>
         </li>
       </ul>
-    </nav>
+    </nav> 
   );
 }

@@ -3,8 +3,8 @@ import { Welcome } from "../welcome/welcome";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Lab02: xxxx-x" },
-    { name: "description", content: "Welcome to React Lab02 xxxx-x!" },
+    { title: "Lab02: 1009-9" },
+    { name: "description", content: "Welcome to React Lab02 1009-9!" },
   ];
 }
 
